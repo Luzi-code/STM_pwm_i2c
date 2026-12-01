@@ -56,7 +56,7 @@ uint16_t measurement_count = 0;
 
 uint8_t ina_rx[3];
 
-volatile int16_t latest_shunt = 0;
+volatile int32_t latest_shunt = 0;
 volatile uint8_t sample_ready = 0;
 volatile uint8_t i2c_dma_error = 0;
 /* USER CODE END PV */
@@ -109,7 +109,7 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
         if (value & 0x800000)
             value |= 0xFF000000;
 
-        latest_shunt = (int16_t)value;
+        latest_shunt = (int32_t)value;
         sample_ready = 1;
 
         INA228_StartReadDMA();
@@ -173,7 +173,7 @@ int main(void)
   uint8_t current_mode = 1;
   uint32_t mode_start = HAL_GetTick();
 
-  #define DUTY_PERCENT 90
+  #define DUTY_PERCENT 70
 
   uint32_t period = __HAL_TIM_GET_AUTORELOAD(&htim3) + 1;
   uint32_t ccr = period * DUTY_PERCENT / 100;
@@ -291,8 +291,8 @@ int main(void)
 				  }
 			  }
 
-			  uint8_t packet[3] = {0x02, current_mode, 0};
-			  HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
+			  uint8_t packet[4] = {0x02, current_mode, 0, 0};
+			  HAL_UART_Transmit(&hlpuart1, packet, 4, 100);
 	          previous_mode = current_mode;
 	      }
 
@@ -322,14 +322,16 @@ int main(void)
 	  	{
 	  	    sample_ready = 0;
 
-	  	    uint16_t raw = (uint16_t)latest_shunt;
+	  	    uint32_t raw = (uint32_t)latest_shunt;
 
-	  	    uint8_t packet[3];
+	  	    uint8_t packet[4];
+
 	  	    packet[0] = 0x01;
-	  	    packet[1] = raw & 0xFF;
-	  	    packet[2] = raw >> 8;
+	  	    packet[1] = latest_shunt & 0xFF;
+	  	    packet[2] = (latest_shunt >> 8) & 0xFF;
+	  	    packet[3] = (latest_shunt >> 16) & 0xFF;
 
-	  	    HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
+	  	    HAL_UART_Transmit(&hlpuart1, packet, 4, HAL_MAX_DELAY);
 	  	}
 
 
@@ -516,7 +518,7 @@ static void MX_TIM2_Init(void)
   htim2.Instance = TIM2;
   htim2.Init.Prescaler = 16;
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 3999;
+  htim2.Init.Period = 31999;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_PWM_Init(&htim2) != HAL_OK)
@@ -566,7 +568,7 @@ static void MX_TIM3_Init(void)
   htim3.Instance = TIM3;
   htim3.Init.Prescaler = 16;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim3.Init.Period = 3999;
+  htim3.Init.Period = 31999;
   htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim3) != HAL_OK)

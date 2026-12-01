@@ -42,6 +42,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 I2C_HandleTypeDef hi2c2;
+DMA_HandleTypeDef hdma_i2c2_rx;
 
 UART_HandleTypeDef hlpuart1;
 
@@ -52,11 +53,18 @@ TIM_HandleTypeDef htim3;
 volatile uint16_t phase = 0;
 uint8_t duty_percent = 5;
 uint16_t measurement_count = 0;
+
+uint8_t ina_rx[3];
+
+volatile int16_t latest_shunt = 0;
+volatile uint8_t sample_ready = 0;
+volatile uint8_t i2c_dma_error = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
+static void MX_DMA_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_LPUART1_UART_Init(void);
 static void MX_TIM2_Init(void);
@@ -65,11 +73,56 @@ static void MX_I2C2_Init(void);
 uint16_t INA226_Read(uint8_t reg);
 void INA226_Write(uint8_t reg, uint16_t value);
 int32_t INA228_Read24(uint8_t reg);
+void INA228_StartReadDMA(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void INA228_StartReadDMA(void)
+{
+    HAL_StatusTypeDef status;
 
+    status = HAL_I2C_Master_Receive_DMA(
+        &hi2c2,
+        INA226_ADDR,
+        ina_rx,
+        3
+    );
+
+    if (status != HAL_OK)
+    {
+        i2c_dma_error = 1;
+    }
+}
+
+void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c)
+{
+    if (hi2c->Instance == I2C2)
+    {
+        int32_t value;
+
+        value = ((uint32_t)ina_rx[0] << 16) |
+                ((uint32_t)ina_rx[1] << 8) |
+                ina_rx[2];
+
+        // Знаковое расширение 24-битного значения
+        if (value & 0x800000)
+            value |= 0xFF000000;
+
+        latest_shunt = (int16_t)value;
+        sample_ready = 1;
+
+        INA228_StartReadDMA();
+    }
+}
+
+void HAL_I2C_ErrorCallback(I2C_HandleTypeDef *hi2c)
+{
+    if (hi2c->Instance == I2C2)
+    {
+        i2c_dma_error = 1;
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -101,6 +154,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM3_Init();
   MX_LPUART1_UART_Init();
   MX_TIM2_Init();
@@ -126,13 +180,22 @@ int main(void)
   uint32_t ccr_2 = period * (DUTY_PERCENT+100)/2/100;
   char msg[64];
 
-//  INA226_Write(0x00, 0x4005);
-//  uint16_t config_set = INA226_Read(0x00);
-
 
   INA226_Write(0x01, 0xA000);
-  //INA226_Write(0x01, 0xA180);
   uint16_t config_set = INA226_Read(0x01);
+
+
+  uint8_t reg = 0x04;
+
+  HAL_I2C_Master_Transmit(
+      &hi2c2,
+      INA226_ADDR,
+      &reg,
+      1,
+      100
+  );
+
+  INA228_StartReadDMA();
 
 
 
@@ -227,17 +290,14 @@ int main(void)
 					  break;
 				  }
 			  }
-//
-//	          int len = snprintf(msg, sizeof(msg), "MODE,%d\r\n", current_mode);
-//	          HAL_UART_Transmit(&hlpuart1, (uint8_t*)msg, len, 100);
+
 			  uint8_t packet[3] = {0x02, current_mode, 0};
 			  HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
 	          previous_mode = current_mode;
 	      }
 
-	  	  //int16_t shunt = (int16_t)INA226_Read(0x01);
 
-	  	  int16_t shunt = (int16_t)INA228_Read24(0x04);
+//	  	  int16_t shunt = (int16_t)INA228_Read24(0x04);
 
 
 //	      float current = shunt * 2.5e-6f / 0.1f;
@@ -249,16 +309,39 @@ int main(void)
 //
 
 
-		  uint16_t raw = (uint16_t)shunt;
+//		  uint16_t raw = (uint16_t)shunt;
+//
+//		  uint8_t packet[3];
+//		  packet[0] = 0x01;
+//		  packet[1] = raw & 0xFF;
+//		  packet[2] = raw >> 8;
+//
+//		  HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
 
-		  uint8_t packet[3];
-		  packet[0] = 0x01;
-		  packet[1] = raw & 0xFF;
-		  packet[2] = raw >> 8;
+	  	if (sample_ready)
+	  	{
+	  	    sample_ready = 0;
 
-		  HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
+	  	    uint16_t raw = (uint16_t)latest_shunt;
+
+	  	    uint8_t packet[3];
+	  	    packet[0] = 0x01;
+	  	    packet[1] = raw & 0xFF;
+	  	    packet[2] = raw >> 8;
+
+	  	    HAL_UART_Transmit(&hlpuart1, packet, 3, 100);
+	  	}
 
 
+	  	if (i2c_dma_error)
+	  	{
+	  	    i2c_dma_error = 0;
+
+	  	    if (HAL_I2C_GetState(&hi2c2) == HAL_I2C_STATE_READY)
+	  	    {
+	  	        INA228_StartReadDMA();
+	  	    }
+	  	}
 
     /* USER CODE END WHILE */
 
@@ -381,7 +464,7 @@ static void MX_LPUART1_UART_Init(void)
 
   /* USER CODE END LPUART1_Init 1 */
   hlpuart1.Instance = LPUART1;
-  hlpuart1.Init.BaudRate = 2300000;
+  hlpuart1.Init.BaudRate = 921600;
   hlpuart1.Init.WordLength = UART_WORDLENGTH_8B;
   hlpuart1.Init.StopBits = UART_STOPBITS_1;
   hlpuart1.Init.Parity = UART_PARITY_NONE;
@@ -522,6 +605,23 @@ static void MX_TIM3_Init(void)
 
   /* USER CODE END TIM3_Init 2 */
   HAL_TIM_MspPostInit(&htim3);
+
+}
+
+/**
+  * Enable DMA controller clock
+  */
+static void MX_DMA_Init(void)
+{
+
+  /* DMA controller clock enable */
+  __HAL_RCC_DMAMUX1_CLK_ENABLE();
+  __HAL_RCC_DMA1_CLK_ENABLE();
+
+  /* DMA interrupt init */
+  /* DMA1_Channel1_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
 
 }
 

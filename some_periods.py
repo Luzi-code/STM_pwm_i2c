@@ -20,12 +20,6 @@ data = {
 plt.ion()
 fig, ax = plt.subplots(figsize=(18, 5))
 
-# lines = {
-#     1: ax.plot([], [], label="Symmetric PWM")[0],
-#     2: ax.plot([], [], label="Diagonal PWM")[0],
-#     3: ax.plot([], [], label="Alternating PWM")[0]
-# }
-
 points = {
     1: ax.scatter([], [], label="Symmetric PWM", s=5),
     2: ax.scatter([], [], label="Diagonal PWM", s=5),
@@ -53,6 +47,24 @@ def process_data(packet):
 
     # Переключение режима
     if packet_type == 0x02:
+        if current_mode is not None:
+            t = list(data[current_mode]["t"])
+            i = list(data[current_mode]["i"])
+            points[current_mode].set_offsets(np.column_stack((t, i)))
+            print(f"Mode {current_mode} collected: {len(t)} points")
+
+            ax.relim()
+            ax.autoscale_view()
+
+            ax.set_xlim(4 / pwm_freq, (display_periods+4) / pwm_freq)
+            all_i = [i for mode in data.values() for i in mode["i"]]
+
+            if all_i:
+                ymin, ymax = min(all_i), max(all_i)
+                margin = max((ymax - ymin) * 0.01, 0.0001)
+                ax.set_ylim(ymin - margin, ymax + margin)
+            fig.canvas.draw()
+            fig.canvas.flush_events()
         current_mode = packet[1]
         sample_idx = 0
 
@@ -101,25 +113,6 @@ try:
 
             process_data(packet)
 
-        # Обновляем график после обработки всех данных
-        for mode in range(1, 4):
-            offsets = np.column_stack((
-                list(data[mode]["t"]),
-                list(data[mode]["i"])
-            ))
-            points[mode].set_offsets(offsets)
-
-
-        plt.pause(0.5)
-        all_t = [t for mode in data.values() for t in mode["t"]]
-        all_i = [i for mode in data.values() for i in mode["i"]]
-
-        if all_t and all_i:
-            ax.set_xlim(4 / pwm_freq, (display_periods+4) / pwm_freq)
-            ymin, ymax = min(all_i), max(all_i)
-            margin = max((ymax - ymin) * 0.01, 0.0001)
-            ax.set_ylim(ymin - margin, ymax + margin)
-        
 
 except KeyboardInterrupt:
     print("Stopped")

@@ -173,7 +173,7 @@ int main(void)
   uint8_t current_mode = 1;
   uint32_t mode_start = HAL_GetTick();
 
-  #define DUTY_PERCENT 20
+  #define DUTY_PERCENT 15
 
   uint32_t period = __HAL_TIM_GET_AUTORELOAD(&htim3) + 1;
   uint32_t ccr = period * DUTY_PERCENT / 100;

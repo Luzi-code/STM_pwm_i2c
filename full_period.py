@@ -45,6 +45,15 @@ def process_data(packet):
 
     # Переключение режима
     if packet_type == 0x02:
+        if current_mode is not None:
+            t = list(data[current_mode]["t"])
+            i = list(data[current_mode]["i"])
+            points[current_mode].set_offsets(np.column_stack((t, i)))
+            print(f"Mode {current_mode} collected: {len(t)} points")
+
+            ax.relim()
+            ax.autoscale_view()
+
         current_mode = packet[1]
         sample_idx = 0
 
@@ -93,13 +102,6 @@ try:
 
             
         
-        # Обновляем график после обработки всех данных
-        for mode in range(1, 4):
-            offsets = np.column_stack((
-                list(data[mode]["t"]),
-                list(data[mode]["i"])
-            ))
-            points[mode].set_offsets(offsets)
 
         plt.pause(0.05)
         all_t = [t for mode in data.values() for t in mode["t"]]

@@ -3313,3 +3313,51 @@ Finished building: default.size.stdout
  
 Finished building: duty_cycles.list
  
+17:54:04 **** Incremental Build of configuration Debug for project duty_cycles ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G474xx -c -I../Core/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:325:30: warning: unused variable 'raw' [-Wunused-variable]
+  325 |                     uint32_t raw = (uint32_t)latest_shunt;
+      |                              ^~~
+../Core/Src/main.c:185:12: warning: unused variable 'config_set' [-Wunused-variable]
+  185 |   uint16_t config_set = INA226_Read(0x01);
+      |            ^~~~~~~~~~
+../Core/Src/main.c:181:8: warning: unused variable 'msg' [-Wunused-variable]
+  181 |   char msg[64];
+      |        ^~~
+arm-none-eabi-gcc -o "duty_cycles.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Stm\workspacw\duty_cycles\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="duty_cycles.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: duty_cycles.elf
+ 
+arm-none-eabi-size  duty_cycles.elf 
+arm-none-eabi-objdump -h -S duty_cycles.elf  > "duty_cycles.list"
+   text	   data	    bss	    dec	    hex	filename
+  47304	    468	   2404	  50176	   c400	duty_cycles.elf
+Finished building: default.size.stdout
+ 
+Finished building: duty_cycles.list
+ 
+17:54:26 **** Incremental Build of configuration Debug for project duty_cycles ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G474xx -c -I../Core/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:325:30: warning: unused variable 'raw' [-Wunused-variable]
+  325 |                     uint32_t raw = (uint32_t)latest_shunt;
+      |                              ^~~
+../Core/Src/main.c:185:12: warning: unused variable 'config_set' [-Wunused-variable]
+  185 |   uint16_t config_set = INA226_Read(0x01);
+      |            ^~~~~~~~~~
+../Core/Src/main.c:181:8: warning: unused variable 'msg' [-Wunused-variable]
+  181 |   char msg[64];
+      |        ^~~
+arm-none-eabi-gcc -o "duty_cycles.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\Stm\workspacw\duty_cycles\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="duty_cycles.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: duty_cycles.elf
+ 
+arm-none-eabi-size  duty_cycles.elf 
+arm-none-eabi-objdump -h -S duty_cycles.elf  > "duty_cycles.list"
+   text	   data	    bss	    dec	    hex	filename
+  47304	    468	   2404	  50176	   c400	duty_cycles.elf
+Finished building: default.size.stdout
+ 
+Finished building: duty_cycles.list
+ 

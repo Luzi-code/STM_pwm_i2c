@@ -173,7 +173,7 @@ int main(void)
   uint8_t current_mode = 1;
   uint32_t mode_start = HAL_GetTick();
 
-  #define DUTY_PERCENT 15
+  #define DUTY_PERCENT 35
 
   uint32_t period = __HAL_TIM_GET_AUTORELOAD(&htim3) + 1;
   uint32_t ccr = period * DUTY_PERCENT / 100;
@@ -205,7 +205,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (HAL_GetTick() - mode_start >= 1000)
+	  if (HAL_GetTick() - mode_start >= 3000)
 	      {
 	          current_mode++;
 	          if (current_mode > 3)

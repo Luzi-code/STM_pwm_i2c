@@ -36,6 +36,7 @@ current_mode = None
 mode_start = time.monotonic()
 sample_idx = 0
 fs = 19000
+SMOOTH_WINDOW=0.01
 raw = 0
 
 def process_data(packet):
@@ -48,6 +49,33 @@ def process_data(packet):
         if current_mode is not None:
             t = list(data[current_mode]["t"])
             i = list(data[current_mode]["i"])
+
+            if len(i) > 0:
+                # Находим положение максимума тока
+
+                window = max(1, int(SMOOTH_WINDOW * fs))
+                smooth_i = np.convolve(
+                    i,
+                    np.ones(window) / window,
+                    mode='valid'
+                )
+
+                peak_idx = np.argmax(smooth_i)
+                peak_t = t[peak_idx]
+                print(
+                    f"Mode {current_mode}: "
+                    f"peak_idx={peak_idx}, "
+                    f"peak_t={peak_t:.4f}, "
+                    f"start={t[0]:.4f}, "
+                    f"end={t[-1]:.4f}"
+                )
+
+                # Сдвигаем весь сигнал так, чтобы максимум был в t = 0
+                t = [x - peak_t for x in t]
+
+                # Сохраняем выровненное время
+                data[current_mode]["t"].clear()
+                data[current_mode]["t"].extend(t)
             points[current_mode].set_offsets(np.column_stack((t, i)))
             print(f"Mode {current_mode} collected: {len(t)} points")
 
@@ -73,7 +101,7 @@ def process_data(packet):
         if current_mode is None:
             return
 
-        current = raw / 1e6 *25  # Масштабирование пока оставляем условным
+        current = raw / 1e6  # Масштабирование пока оставляем условным
 
         t = sample_idx / fs
         data[current_mode]["t"].append(t)
@@ -103,12 +131,12 @@ try:
             
         
 
-        plt.pause(0.05)
+        plt.pause(0.0005)
         all_t = [t for mode in data.values() for t in mode["t"]]
         all_i = [i for mode in data.values() for i in mode["i"]]
 
         if all_t and all_i:
-            ax.set_xlim(0, max(all_t) * 1.05)
+            ax.set_xlim(min(all_t) * 1.05, max(all_t) * 1.05)
             ymin, ymax = min(all_i), max(all_i)
             margin = max((ymax - ymin) * 0.1, 0.001)
             ax.set_ylim(ymin - margin, ymax + margin)

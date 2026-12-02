@@ -37,6 +37,8 @@ sample_idx = 0
 fs = 19000
 pwm_freq = 1250
 display_periods = 6
+window_offset = 10
+SMOOTH_WINDOW = 0.01
 display_time = display_periods / pwm_freq
 raw = 0
 
@@ -50,13 +52,34 @@ def process_data(packet):
         if current_mode is not None:
             t = list(data[current_mode]["t"])
             i = list(data[current_mode]["i"])
+
+            if len(i) > 0:
+                # Находим положение максимума тока
+
+                window = max(1, int(SMOOTH_WINDOW * fs))
+                smooth_i = np.convolve(
+                    i,
+                    np.ones(window) / window,
+                    mode='valid'
+                )
+
+                peak_idx = np.argmax(smooth_i)
+                peak_t = t[peak_idx]
+
+                # Сдвигаем весь сигнал так, чтобы максимум был в t = 0
+                t = [x - peak_t for x in t]
+
+                # Сохраняем выровненное время
+                data[current_mode]["t"].clear()
+                data[current_mode]["t"].extend(t)
+
             points[current_mode].set_offsets(np.column_stack((t, i)))
             print(f"Mode {current_mode} collected: {len(t)} points")
 
             ax.relim()
             ax.autoscale_view()
 
-            ax.set_xlim(4 / pwm_freq, (display_periods+4) / pwm_freq)
+            ax.set_xlim(window_offset / pwm_freq, (display_periods+window_offset) / pwm_freq)
             all_i = [i for mode in data.values() for i in mode["i"]]
 
             if all_i:
@@ -84,7 +107,7 @@ def process_data(packet):
         if (current_mode is None) or (current_mode>3):
             return
 
-        current = raw / 1e6*25  # Масштабирование пока оставляем условным
+        current = raw / 1e6  # Масштабирование пока оставляем условным
 
         t = sample_idx / fs
         data[current_mode]["t"].append(t)

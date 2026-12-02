@@ -1,4 +1,4 @@
-17:54:26 **** Incremental Build of configuration Debug for project duty_cycles ****
+20:19:56 **** Incremental Build of configuration Debug for project duty_cycles ****
 make -j12 all 
 arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G474xx -c -I../Core/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc -I../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
 ../Core/Src/main.c: In function 'main':
@@ -17,11 +17,11 @@ Finished building target: duty_cycles.elf
 arm-none-eabi-size  duty_cycles.elf 
 arm-none-eabi-objdump -h -S duty_cycles.elf  > "duty_cycles.list"
    text	   data	    bss	    dec	    hex	filename
-  47304	    468	   2404	  50176	   c400	duty_cycles.elf
+  47312	    468	   2404	  50184	   c408	duty_cycles.elf
 Finished building: default.size.stdout
  
 Finished building: duty_cycles.list
  
 
-17:54:27 Build Finished. 0 errors, 3 warnings. (took 954ms)
+20:19:56 Build Finished. 0 errors, 3 warnings. (took 905ms)
 

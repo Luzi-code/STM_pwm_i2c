@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;PWM_test&apos; to &apos;PWM_sin&apos;" description="Rename resource &apos;PWM_test&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/PWM_test" name="PWM_sin" stamp="1794664501012" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;PWM_sin&apos; to &apos;PWM_test&apos;" description="Rename resource &apos;PWM_sin&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/PWM_sin" name="PWM_test" stamp="1794665035719" updateReferences="true"/>
+</session>

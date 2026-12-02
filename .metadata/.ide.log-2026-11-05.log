@@ -1,0 +1,8 @@
+2026-11-05 20:24:17,659 [INFO] Activator:176 - 
+
+
+2026-11-05 20:24:17,663 [INFO] Activator:177 - !SESSION log4j initialized
+2026-11-05 20:24:26,413 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-11-05 20:24:27,044 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-11-05 20:24:27,044 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-11-05 20:24:27,045 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com

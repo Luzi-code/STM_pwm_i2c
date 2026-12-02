@@ -1,0 +1,22 @@
+2026-11-14 10:15:27,574 [INFO] Activator:176 - 
+
+
+2026-11-14 10:15:27,603 [INFO] Activator:177 - !SESSION log4j initialized
+2026-11-14 10:15:40,807 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-11-14 10:15:54,538 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connection refused: getsockopt
+2026-11-14 10:15:54,538 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connection refused: getsockopt
+2026-11-14 10:15:54,539 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connection refused: getsockopt
+2026-11-14 11:19:21,152 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 11:19:23,156 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 11:19:25,164 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 11:19:27,179 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 11:19:29,181 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 14:32:57,449 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 14:32:59,452 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 14:33:01,456 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-14 16:13:11,201 [INFO] Activator:176 - 
+
+
+2026-11-14 16:13:11,202 [INFO] Activator:177 - !SESSION log4j initialized
+2026-11-14 16:13:30,444 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-11-14 17:17:33,871 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out

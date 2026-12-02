@@ -41,7 +41,7 @@ current_mode = None
 mode_start = time.monotonic()
 sample_idx = 0
 fs = 19000
-pwm_freq = 313
+pwm_freq = 1250
 display_periods = 6
 display_time = display_periods / pwm_freq
 raw = 0
@@ -117,7 +117,7 @@ try:
         if all_t and all_i:
             ax.set_xlim(4 / pwm_freq, (display_periods+4) / pwm_freq)
             ymin, ymax = min(all_i), max(all_i)
-            margin = max((ymax - ymin) * 0.1, 0.001)
+            margin = max((ymax - ymin) * 0.01, 0.0001)
             ax.set_ylim(ymin - margin, ymax + margin)
         
 

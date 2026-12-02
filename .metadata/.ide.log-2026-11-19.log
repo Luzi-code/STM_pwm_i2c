@@ -1,0 +1,142 @@
+2026-11-19 14:13:32,473 [INFO] Activator:176 - 
+
+
+2026-11-19 14:13:32,502 [INFO] Activator:177 - !SESSION log4j initialized
+2026-11-19 14:13:45,849 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-11-19 16:38:40,560 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:26:55,774 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:26:59,635 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:35:10,023 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:35:17,210 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:36:45,779 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:36:53,299 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:38:10,933 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:58:00,502 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:58:05,775 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 19:58:07,777 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:40,401 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:42,405 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:44,406 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:46,422 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:48,423 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:00:50,425 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:01:45,060 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:01:47,062 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:01:50,753 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:01:50,754 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:01:50,754 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:01:50,755 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:01:50,755 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:01:52,872 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:01:54,875 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:08,477 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:10,485 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:18,201 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:51,015 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:54,775 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:56,778 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:03:59,262 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:04:02,794 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:05:29,853 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:05:32,486 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:05:34,503 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:05:36,508 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:05:38,514 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:07:16,888 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:07:21,027 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:07:23,990 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:07:27,463 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:07:27,463 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:07:27,464 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:07:27,464 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:07:27,464 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:13:20,734 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:13:23,542 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:13:25,547 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:13:28,831 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:13:33,252 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:13:33,252 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:13:33,252 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:13:33,252 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:13:33,252 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:14:49,220 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:14:53,908 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:14:53,908 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:14:53,908 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:14:53,908 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:14:53,908 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:15:59,545 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:16:06,074 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:06,075 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:06,075 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:06,076 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:06,076 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:09,385 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:16:12,210 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:12,210 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:12,210 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:12,210 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:12,210 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:16:48,405 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:18:24,017 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:18:26,023 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:18:31,254 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:19:40,891 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:19:44,604 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:19:46,623 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:19:52,704 [ERROR] AdobePublisher:187 - Exception while getting the server answer: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:24:49,190 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:24:55,645 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:33:21,163 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:36:13,989 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:36:16,645 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:16,645 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:16,645 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:16,645 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:16,645 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:22,876 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:22,876 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:22,876 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:22,876 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:36:22,876 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:39:09,393 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:39:12,472 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:39:14,487 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:39:21,065 [ERROR] AdobePublisher:187 - Exception while getting the server answer: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:40:53,932 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:40:55,937 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:40:57,938 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:40:59,957 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:41:01,959 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:41:07,112 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:41:07,112 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:41:07,112 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:41:07,112 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:41:07,112 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:35,612 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:55:40,735 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:40,735 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:40,735 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:40,735 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:40,735 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-11-19 20:55:42,823 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 20:55:44,828 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:13:59,308 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:14:01,310 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:14:03,327 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:14:05,333 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:14:07,337 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:41:54,624 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:41:56,627 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:43:23,495 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:43:25,506 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:43:29,653 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:46:08,142 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:47:50,954 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:47:52,956 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:48:01,363 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:48:59,597 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:49:01,601 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:49:06,567 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:53:13,999 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-11-19 21:53:18,004 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
